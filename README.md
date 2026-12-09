@@ -65,6 +65,48 @@ yarn add @vite-pwa/tanstack -D
 pnpm add @vite-pwa/tanstack -D
 ```
 
+### Installing Nitro v3 Release Candidates
+
+Nitro v3 uses date-based patch versions for release candidates (e.g. `3.0.261103-rc`), which `node-semver` does not match automatically against generic prerelease ranges like `^3.0.0-0`.
+
+If you want to test a newer Nitro v3 RC before updating `@vite-pwa/tanstack` (without passing `--legacy-peer-deps`), configure an override in your project's `package.json`:
+
+#### npm
+
+```json
+{
+  "overrides": {
+    "nitro": "$nitro"
+  }
+}
+```
+
+#### pnpm
+
+```json
+{
+  "pnpm": {
+    "overrides": {
+      "nitro": "$nitro"
+    }
+  }
+}
+```
+
+**Note**: In pnpm v10+, you can also silence peer dependency warnings for `nitro` prereleases via `pnpm.peerDependencyRules.allowedVersions`:
+
+```json
+{
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "nitro": "*"
+      }
+    }
+  }
+}
+```
+
 ## 🦄 Usage
 
 This package provides two different plugins depending on your setup: a standard plugin for TanStack on Vite (SPA), and a specific plugin for **TanStack Start** powered by Nitro.
