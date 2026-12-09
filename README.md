@@ -82,6 +82,7 @@ If you want to test a newer Nitro v3 RC before updating `@vite-pwa/tanstack` (wi
     "nitro": "$nitro"
   }
 }
+```
 
 #### pnpm 11+
 
