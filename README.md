@@ -69,9 +69,12 @@ pnpm add @vite-pwa/tanstack -D
 
 Nitro v3 uses date-based patch versions for release candidates (e.g. `3.0.261103-rc`), which `node-semver` does not match automatically against generic prerelease ranges like `^3.0.0-0`.
 
-If you want to test a newer Nitro v3 RC before updating `@vite-pwa/tanstack` (without passing `--legacy-peer-deps`), configure an override in your project's `package.json`:
+If you want to test a newer Nitro v3 RC before updating `@vite-pwa/tanstack` (without passing `--legacy-peer-deps`):
 
-#### npm
+1. Add the desired Nitro RC version to your project's `dependencies` or `devDependencies` (e.g. `"nitro": "3.0.261103-rc"`).
+2. Configure an override so your package manager resolves that version for all peer dependencies:
+
+#### npm (`package.json`)
 
 ```json
 {
@@ -79,29 +82,21 @@ If you want to test a newer Nitro v3 RC before updating `@vite-pwa/tanstack` (wi
     "nitro": "$nitro"
   }
 }
+
+#### pnpm 11+
+
+```yaml
+overrides:
+  nitro: $nitro
 ```
 
-#### pnpm
+#### pnpm 10
 
 ```json
 {
   "pnpm": {
     "overrides": {
       "nitro": "$nitro"
-    }
-  }
-}
-```
-
-**Note**: In pnpm v10+, you can also silence peer dependency warnings for `nitro` prereleases via `pnpm.peerDependencyRules.allowedVersions`:
-
-```json
-{
-  "pnpm": {
-    "peerDependencyRules": {
-      "allowedVersions": {
-        "nitro": "*"
-      }
     }
   }
 }
